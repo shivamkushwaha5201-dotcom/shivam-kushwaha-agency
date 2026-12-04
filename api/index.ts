@@ -299,7 +299,7 @@ app.post('/api/auth/login', handler(async (req, res, client) => {
   const validPreviewPin =
     process.env.VERCEL_ENV === 'preview' && /^\d{11}$/.test(expected);
   if (expected.length < 16 && !validPreviewPin) {
-    console.error(expected ? 'Admin passcode format is unsupported.' : 'Admin passcode environment variable is missing.');
+    console.error('Admin passcode configuration check failed', { isPreview: process.env.VERCEL_ENV === 'preview', hasElevenDigits: /^\d{11}$/.test(expected), hasValue: Boolean(expected) });
     res.status(503).json({ error: 'Admin sign-in is not configured.' });
     return;
   }
