@@ -1,7 +1,7 @@
 import express, { type Request, type Response } from 'express';
 import crypto from 'node:crypto';
 import { Pool, type PoolClient } from 'pg';
-import seed from '../data/portfolio.json';
+import seed from '../data/portfolio.json' with { type: 'json' };
 import { validateLaunchPayload } from '../src/portfolioValidation';
 
 const app = express();
