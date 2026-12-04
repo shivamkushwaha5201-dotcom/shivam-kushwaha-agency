@@ -5,6 +5,7 @@ import fs from 'fs';
 import path from 'path';
 import crypto from 'crypto';
 import dotenv from 'dotenv';
+import { sitemap, pages } from './src/search/pages';
 
 dotenv.config();
 
@@ -1083,14 +1084,11 @@ async function startServer() {
 
   // Explicit endpoints for Search Engine Crawlers with strict MIME types & HTTP 200
   app.get('/sitemap.xml', (_req: Request, res: Response) => {
-    const sitemapDist = path.join(distPath, 'sitemap.xml');
-    const sitemapPublic = path.join(publicPath, 'sitemap.xml');
-    const target = fs.existsSync(sitemapDist) ? sitemapDist : sitemapPublic;
     res.status(200);
     res.setHeader('Content-Type', 'application/xml; charset=utf-8');
     res.setHeader('Cache-Control', 'public, max-age=3600, s-maxage=3600');
     res.setHeader('X-Content-Type-Options', 'nosniff');
-    res.sendFile(target);
+    res.send(sitemap());
   });
 
   app.get('/robots.txt', (_req: Request, res: Response) => {
@@ -1101,6 +1099,27 @@ async function startServer() {
     res.setHeader('Content-Type', 'text/plain; charset=utf-8');
     res.setHeader('Cache-Control', 'public, max-age=3600, s-maxage=3600');
     res.sendFile(target);
+  });
+
+  for (const [source, destination] of Object.entries({
+    '/blog': '/blogs', '/case-studies': '/portfolio', '/product-hunt-marketing-agency': '/product-hunt-launch',
+  })) {
+    app.get(source, (req, res) => res.redirect(308, destination + req.originalUrl.slice(req.path.length)));
+  }
+
+  // Serve the same publication as the Vercel blog rewrite when running Express.
+  app.get(['/blogs', '/blogs/*'], async (req, res) => {
+    try {
+      const upstream = await fetch('https://rankmy.blog/proxy/axentailabs.com' + req.originalUrl, { signal: AbortSignal.timeout(12000) });
+      res.status(upstream.status).type(upstream.headers.get('content-type') || 'text/html').send(Buffer.from(await upstream.arrayBuffer()));
+    } catch {
+      res.status(502).type('text').send('The blog is temporarily unavailable.');
+    }
+  });
+
+  app.get(['/index.html', ...pages.filter(p => p.path !== '/').map(p => p.path + '.html')], (req, res) => {
+    const clean = req.path === '/index.html' ? '/' : req.path.slice(0, -5);
+    res.redirect(308, clean + req.originalUrl.slice(req.path.length));
   });
 
   app.use(express.static(publicPath));
@@ -1115,9 +1134,9 @@ async function startServer() {
     });
     app.use(vite.middlewares);
   } else {
-    app.use(express.static(distPath));
+    app.use(express.static(distPath, { extensions: ['html'], redirect: false }));
     app.get('*', (_req: Request, res: Response) => {
-      res.sendFile(path.join(distPath, 'index.html'));
+      res.status(404).sendFile(path.join(distPath, '404.html'));
     });
   }
 

@@ -7,14 +7,8 @@ import {
   Share2, 
   Megaphone
 } from 'lucide-react';
-import { Button } from './ui/button';
+import { servicePath } from '../search/pages';
 import { FloatingParticles } from './ui/FloatingParticles';
-
-interface ServicesSectionProps {
-  onOpenBooking: () => void;
-  onViewService?: (serviceId: string) => void;
-  onOpenPortfolio?: () => void;
-}
 
 interface CompactServiceCard {
   id: string;
@@ -65,36 +59,7 @@ const HOMEPAGE_SERVICES: CompactServiceCard[] = [
   },
 ];
 
-export const ServicesSection: React.FC<ServicesSectionProps> = React.memo(({ 
-  onViewService,
-  onOpenPortfolio,
-}) => {
-  const handlePortfolioNavigation = (e: React.MouseEvent) => {
-    e.preventDefault();
-    if (onOpenPortfolio) {
-      onOpenPortfolio();
-    } else {
-      window.history.pushState({}, '', '/portfolio');
-      window.dispatchEvent(new PopStateEvent('popstate'));
-    }
-  };
-
-  const handleServiceClick = (targetId: string) => {
-    if (onViewService) {
-      onViewService(targetId);
-    } else {
-      window.location.hash = `#services/${targetId}`;
-    }
-  };
-
-  const handleSeeAllServices = () => {
-    if (onViewService) {
-      onViewService('all');
-    } else {
-      window.location.hash = '#services/all';
-    }
-  };
-
+export const ServicesSection = React.memo(() => {
   return (
     <section 
       id="services" 
@@ -140,14 +105,12 @@ export const ServicesSection: React.FC<ServicesSectionProps> = React.memo(({
             </p>
           </div>
 
-          <Button
-            variant="outline"
-            onClick={handleSeeAllServices}
+          <a href="/services"
             className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold border-[#459B45]/50 bg-[#FFFFFF] hover:bg-[#EAF7EA] text-[#246B32] hover:border-[#246B32] shadow-2xs hover:-translate-y-0.5 transition-all duration-200 cursor-pointer self-start sm:self-auto shrink-0"
           >
             <span>See All Services</span>
             <ArrowRight className="w-4 h-4 text-[#246B32]" />
-          </Button>
+          </a>
         </motion.div>
 
         {/* Compact 4-Card Responsive Grid: 3 on first row, 4th on next row on desktop; 2 on tablet; 1 on mobile */}
@@ -207,32 +170,31 @@ export const ServicesSection: React.FC<ServicesSectionProps> = React.memo(({
                     <a
                       href="/portfolio"
                       id="ph-service-view-portfolio-btn"
-                      onClick={handlePortfolioNavigation}
                       className="inline-flex items-center justify-center gap-1.5 px-4.5 py-2.5 rounded-full text-xs font-bold text-white bg-[#246B32] hover:bg-[#2E853E] shadow-sm hover:shadow-[0_4px_16px_rgba(36,107,50,0.35)] hover:-translate-y-0.5 transition-all duration-200 cursor-pointer group/btn"
                     >
                       <span>View My Portfolio</span>
                       <ArrowRight className="w-3.5 h-3.5 transition-transform duration-200 group-hover/btn:translate-x-1" />
                     </a>
 
-                    <button
-                      type="button"
-                      onClick={() => handleServiceClick(card.targetId)}
+                    <a
+                      href={servicePath(card.targetId)}
+                      aria-label={`Learn more about ${card.title}`}
                       className="inline-flex items-center gap-1.5 text-xs font-bold text-[#111111] hover:text-[#246B32] transition-colors cursor-pointer py-1"
                     >
                       <span>Learn More</span>
                       <ArrowRight className="w-3.5 h-3.5 text-[#246B32] transition-transform duration-200 hover:translate-x-1" />
-                    </button>
+                    </a>
                   </div>
                 ) : (
                   <div className="pt-4 mt-4 border-t border-[#F0F2F0] relative z-10">
-                    <button
-                      type="button"
-                      onClick={() => handleServiceClick(card.targetId)}
+                    <a
+                      href={servicePath(card.targetId)}
+                      aria-label={`Learn more about ${card.title}`}
                       className="inline-flex items-center gap-1.5 text-xs font-bold text-[#111111] group-hover:text-[#246B32] transition-colors cursor-pointer"
                     >
                       <span>Learn More</span>
                       <ArrowRight className="w-3.5 h-3.5 text-[#246B32] transition-transform duration-200 group-hover:translate-x-1" />
-                    </button>
+                    </a>
                   </div>
                 )}
               </motion.div>

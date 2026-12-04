@@ -12,10 +12,10 @@ export const CONTACT_INFO = {
   calendlyUrl: 'https://app.cal.com/shivam-kushwaha-2fovpp/book-a-growth-strategy-call-with-shivam',
   whatsappUrl: 'https://wa.me/919111183136',
   whatsapp: 'https://wa.me/919111183136',
-  personalLinkedIn: 'https://www.linkedin.com/company/axentailabs/',
+  personalLinkedIn: 'https://www.linkedin.com/in/shivam-k-6a462337b',
   companyLinkedIn: 'https://www.linkedin.com/company/axentailabs/',
   agencyLinkedIn: 'https://www.linkedin.com/company/axentailabs/',
-  xTwitter: 'https://x.com',
+  founderX: 'https://x.com/shivam100x',
   location: 'Global / Remote'
 };
 
@@ -97,7 +97,7 @@ export const SERVICES_DATA: ServiceDetail[] = [
       'Organic community outreach',
       'Post-launch review'
     ],
-    resultsMetric: 'Flagship Focus · 30+ Coordinated Releases',
+    resultsMetric: 'Positioning, preparation and launch-day coordination',
     idealFor: 'SaaS founders, devtools, AI startups, and indie makers preparing for an organic, coordinated Product Hunt launch.',
     problemsSolves: [
       'Missing the critical launch window due to unrefined positioning or unclear value proposition',

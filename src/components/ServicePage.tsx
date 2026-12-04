@@ -1,3 +1,4 @@
+import { servicePath } from '../search/pages';
 import React, { useEffect, useState } from 'react';
 import { 
   ArrowLeft, 
@@ -24,7 +25,6 @@ import {
 import { Button } from './ui/button';
 import { SERVICES_DATA, CONTACT_INFO } from '../data/portfolioData';
 import { ServiceDetail } from '../types';
-import { SEOHead } from './SEOHead';
 import productHuntCatMascotPng from '../assets/images/product_hunt_cat_megaphone_transparent.png';
 import productHuntCatMascotWebp from '../assets/images/product_hunt_cat_megaphone_transparent.webp';
 
@@ -34,7 +34,6 @@ interface ServicePageProps {
   onOpenBooking: () => void;
   onOpenAudit?: () => void;
   onOpenPortfolio?: () => void;
-  onSelectService: (id: string) => void;
 }
 
 const getServiceIcon = (iconName: string) => {
@@ -61,7 +60,6 @@ export const ServicePage: React.FC<ServicePageProps> = ({
   onBackToHome,
   onOpenBooking,
   onOpenPortfolio,
-  onSelectService
 }) => {
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -76,11 +74,7 @@ export const ServicePage: React.FC<ServicePageProps> = ({
 
   const handleReturnToServices = (e: React.MouseEvent) => {
     e.preventDefault();
-    onBackToHome();
-    setTimeout(() => {
-      const el = document.getElementById('services');
-      if (el) el.scrollIntoView({ behavior: 'smooth' });
-    }, 100);
+    window.location.assign('/services');
   };
 
   const handlePortfolioNavigation = (e: React.MouseEvent) => {
@@ -144,12 +138,6 @@ export const ServicePage: React.FC<ServicePageProps> = ({
           />
         </div>
 
-        <SEOHead
-          title="All Growth Services — AxentAI Labs"
-          description="Explore our complete catalog of growth services: Product Hunt launch support, LinkedIn personal branding, company account management, and creator campaigns."
-          canonicalUrl="https://axentailabs.com/#services/all"
-        />
-
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 space-y-12">
           
           {/* Breadcrumb & Navigation */}
@@ -159,7 +147,7 @@ export const ServicePage: React.FC<ServicePageProps> = ({
                 Home
               </button>
               <span>/</span>
-              <a href="#services" onClick={handleReturnToServices} className="hover:text-[#246B32] transition-colors">
+              <a href="/services" onClick={handleReturnToServices} className="hover:text-[#246B32] transition-colors">
                 Services
               </a>
               <span>/</span>
@@ -284,14 +272,12 @@ export const ServicePage: React.FC<ServicePageProps> = ({
 
                       {/* Card Footer */}
                       <div className="pt-5 mt-5 border-t border-[#F0F2F0] flex items-center justify-between gap-3">
-                        <button
-                          type="button"
-                          onClick={() => onSelectService(srv.id)}
-                          className="inline-flex items-center gap-1.5 text-xs font-bold text-[#111111] hover:text-[#246B32] transition-colors cursor-pointer group/btn"
+                        <a href={servicePath(srv.id)}
+                    className="inline-flex items-center gap-1.5 text-xs font-bold text-[#111111] hover:text-[#246B32] transition-colors cursor-pointer group/btn"
                         >
                           <span>Explore Deep Dive</span>
                           <ArrowRight className="w-3.5 h-3.5 text-[#246B32] transition-transform duration-200 group-hover/btn:translate-x-1" />
-                        </button>
+                        </a>
 
                         <Button
                           size="sm"
@@ -321,11 +307,6 @@ export const ServicePage: React.FC<ServicePageProps> = ({
 
     return (
       <div className="pt-28 pb-20 bg-[#FFFFFF]/75 backdrop-blur-[1.5px] min-h-screen text-[#111111] font-sans relative overflow-hidden">
-        <SEOHead
-          title="LinkedIn & X Account Management — AxentAI Labs"
-          description="Manage company social accounts with consistent content, product announcements, audience engagement, and performance reporting."
-          canonicalUrl="https://axentailabs.com/#services/account-management"
-        />
 
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 space-y-10">
           {/* Breadcrumb & Navigation */}
@@ -335,7 +316,7 @@ export const ServicePage: React.FC<ServicePageProps> = ({
                 Home
               </button>
               <span>/</span>
-              <a href="#services" onClick={handleReturnToServices} className="hover:text-[#246B32] transition-colors">
+              <a href="/services" onClick={handleReturnToServices} className="hover:text-[#246B32] transition-colors">
                 Services
               </a>
               <span>/</span>
@@ -373,13 +354,11 @@ export const ServicePage: React.FC<ServicePageProps> = ({
                   <Calendar className="w-4 h-4 mr-2" />
                   <span>Book Strategy Call</span>
                 </Button>
-                <button
-                  type="button"
-                  onClick={() => onSelectService('all')}
-                  className="text-xs font-semibold text-[#555B55] hover:text-[#246B32] underline underline-offset-4 cursor-pointer px-2"
+                <a href={servicePath('all')}
+                    className="text-xs font-semibold text-[#555B55] hover:text-[#246B32] underline underline-offset-4 cursor-pointer px-2"
                 >
                   View All 8 Services →
-                </button>
+                </a>
               </div>
             </div>
           </div>
@@ -433,14 +412,12 @@ export const ServicePage: React.FC<ServicePageProps> = ({
                 </div>
 
                 <div className="pt-4 border-t border-[#F0F2F0] flex items-center justify-between gap-3">
-                  <button
-                    type="button"
-                    onClick={() => onSelectService(srv.id)}
+                  <a href={servicePath(srv.id)}
                     className="inline-flex items-center gap-1.5 text-xs font-bold text-[#111111] hover:text-[#246B32] transition-colors cursor-pointer group"
                   >
                     <span>Full Service Specs &amp; Workflow</span>
                     <ArrowRight className="w-3.5 h-3.5 text-[#246B32] transition-transform duration-200 group-hover:translate-x-1" />
-                  </button>
+                  </a>
 
                   <Button
                     size="sm"
@@ -466,11 +443,6 @@ export const ServicePage: React.FC<ServicePageProps> = ({
 
     return (
       <div className="pt-28 pb-20 bg-[#FFFFFF]/75 backdrop-blur-[1.5px] min-h-screen text-[#111111] font-sans relative overflow-hidden">
-        <SEOHead
-          title="Influencer Marketing & Creator Partnerships — AxentAI Labs"
-          description="Connect with relevant LinkedIn, X, and Instagram creators to increase product awareness and reach targeted audiences."
-          canonicalUrl="https://axentailabs.com/#services/influencer-marketing"
-        />
 
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 space-y-10">
           {/* Breadcrumb & Navigation */}
@@ -480,7 +452,7 @@ export const ServicePage: React.FC<ServicePageProps> = ({
                 Home
               </button>
               <span>/</span>
-              <a href="#services" onClick={handleReturnToServices} className="hover:text-[#246B32] transition-colors">
+              <a href="/services" onClick={handleReturnToServices} className="hover:text-[#246B32] transition-colors">
                 Services
               </a>
               <span>/</span>
@@ -527,13 +499,11 @@ export const ServicePage: React.FC<ServicePageProps> = ({
                   <Calendar className="w-4 h-4 mr-2" />
                   <span>Book Creator Strategy Call</span>
                 </Button>
-                <button
-                  type="button"
-                  onClick={() => onSelectService('all')}
-                  className="text-xs font-semibold text-[#555B55] hover:text-[#246B32] underline underline-offset-4 cursor-pointer px-2"
+                <a href={servicePath('all')}
+                    className="text-xs font-semibold text-[#555B55] hover:text-[#246B32] underline underline-offset-4 cursor-pointer px-2"
                 >
                   View All 8 Services →
-                </button>
+                </a>
               </div>
             </div>
           </div>
@@ -581,14 +551,12 @@ export const ServicePage: React.FC<ServicePageProps> = ({
                 </div>
 
                 <div className="pt-4 border-t border-[#F0F2F0] flex items-center justify-between gap-3">
-                  <button
-                    type="button"
-                    onClick={() => onSelectService(srv.id)}
+                  <a href={servicePath(srv.id)}
                     className="inline-flex items-center gap-1.5 text-xs font-bold text-[#111111] hover:text-[#246B32] transition-colors cursor-pointer group"
                   >
                     <span>Full Details</span>
                     <ArrowRight className="w-3.5 h-3.5 text-[#246B32] transition-transform duration-200 group-hover:translate-x-1" />
-                  </button>
+                  </a>
 
                   <Button
                     size="sm"
@@ -610,55 +578,6 @@ export const ServicePage: React.FC<ServicePageProps> = ({
   // VIEW 4: DEDICATED INDIVIDUAL SERVICE DETAIL PAGE
   // =========================================================================
   const service = singleService;
-  const pageTitle = `${service.title} — Growth Systems | AxentAI Labs`;
-  const pageDescription = `${service.tagline} ${service.description.slice(0, 120)}...`;
-  const pageCanonical = `https://axentailabs.com/#services/${service.id}`;
-  const keywords = `${service.title}, ${service.badge}, AxentAI Labs, digital growth, social media strategy, ${service.deliverables.slice(0, 4).join(', ')}`;
-
-  const serviceJsonLd = {
-    '@context': 'https://schema.org',
-    '@graph': [
-      {
-        '@type': 'BreadcrumbList',
-        'itemListElement': [
-          {
-            '@type': 'ListItem',
-            'position': 1,
-            'name': 'Home',
-            'item': 'https://axentailabs.com/'
-          },
-          {
-            '@type': 'ListItem',
-            'position': 2,
-            'name': 'Services',
-            'item': 'https://axentailabs.com/#services'
-          },
-          {
-            '@type': 'ListItem',
-            'position': 3,
-            'name': service.title,
-            'item': pageCanonical
-          }
-        ]
-      },
-      {
-        '@type': 'Service',
-        '@id': pageCanonical,
-        'name': service.title,
-        'serviceType': service.badge,
-        'provider': {
-          '@type': 'Organization',
-          'name': 'Axentailabs',
-          'url': 'https://axentailabs.com',
-          'logo': 'https://axentailabs.com/assets/images/0BB3492B-F314-44D3-BEB0-48FA1559EF8C.png'
-        },
-        'description': service.description,
-        'areaServed': 'Global',
-        'termsOfService': 'https://axentailabs.com/#terms'
-      }
-    ]
-  };
-
   const otherServices = SERVICES_DATA.filter(s => s.id !== service.id);
 
   return (
@@ -675,14 +594,6 @@ export const ServicePage: React.FC<ServicePageProps> = ({
         />
       </div>
 
-      <SEOHead
-        title={pageTitle}
-        description={pageDescription}
-        canonicalUrl={pageCanonical}
-        keywords={keywords}
-        jsonLd={serviceJsonLd}
-      />
-
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         
         {/* Navigation & Breadcrumb */}
@@ -692,7 +603,7 @@ export const ServicePage: React.FC<ServicePageProps> = ({
               Home
             </button>
             <span>/</span>
-            <a href="#services" onClick={handleReturnToServices} className="hover:text-[#246B32] transition-colors">
+            <a href="/services" onClick={handleReturnToServices} className="hover:text-[#246B32] transition-colors">
               Services
             </a>
             <span>/</span>
@@ -1014,7 +925,7 @@ export const ServicePage: React.FC<ServicePageProps> = ({
                   Verified Client Track Record
                 </span>
                 <h3 className="text-lg sm:text-xl font-display font-bold text-[#111111]">
-                  Explore Our 30+ Supported Launches
+                  Explore Our Launch Portfolio
                 </h3>
                 <p className="text-xs text-[#555B55] leading-relaxed">
                   Review verified launches including StoreClaw, Chronicle 2.0, Enia Code, Hey Noah, Ito AI, Ctruh Studio, and more in our public database.
@@ -1099,22 +1010,18 @@ export const ServicePage: React.FC<ServicePageProps> = ({
                   <span className="text-[11px] font-semibold uppercase tracking-wider text-[#555B55]">
                     All 8 Growth Services
                   </span>
-                  <button
-                    type="button"
-                    onClick={() => onSelectService('all')}
+                  <a href={servicePath('all')}
                     className="text-[10px] font-mono text-[#246B32] hover:underline cursor-pointer"
                   >
                     View Catalog
-                  </button>
+                  </a>
                 </div>
                 <div className="space-y-1.5">
                   {SERVICES_DATA.map((s) => {
                     const isCurrent = s.id === service.id;
                     return (
-                      <button
-                        key={s.id}
-                        onClick={() => onSelectService(s.id)}
-                        className={`w-full text-left p-2.5 rounded-xl text-xs font-medium flex items-center justify-between transition-colors group cursor-pointer ${
+                      <a key={s.id} href={servicePath(s.id)}
+                    className={`w-full text-left p-2.5 rounded-xl text-xs font-medium flex items-center justify-between transition-colors group cursor-pointer ${
                           isCurrent 
                             ? 'bg-[#E5F5E5] text-[#246B32] font-bold border border-[#CDECCF]' 
                             : 'hover:bg-[#FFFFFF] text-[#555B55] hover:text-[#111111]'
@@ -1126,7 +1033,7 @@ export const ServicePage: React.FC<ServicePageProps> = ({
                         ) : (
                           <ArrowRight className="w-3.5 h-3.5 opacity-0 group-hover:opacity-100 transition-opacity text-[#459B45] shrink-0" />
                         )}
-                      </button>
+                      </a>
                     );
                   })}
                 </div>

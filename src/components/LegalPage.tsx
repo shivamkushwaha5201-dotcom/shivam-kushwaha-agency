@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useEffect } from 'react';
 import { motion } from 'motion/react';
 import { 
   Shield, 
@@ -29,7 +29,7 @@ export const LegalPage: React.FC<LegalPageProps> = ({
   onBackToHome,
   onOpenBooking
 }) => {
-  const [activeTab, setActiveTab] = useState<'privacy' | 'terms'>(initialTab);
+  const activeTab = initialTab;
 
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -213,7 +213,7 @@ AxentAI Labs is not liable for indirect, incidental, or third-party platform pol
           </p>
 
           <div className="flex items-center justify-center gap-4 text-xs text-[#555B55] font-mono-code pt-1">
-            <span>Last Updated: {new Date().toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' })}</span>
+            <span>AxentAI Labs</span>
             <span>•</span>
             <span>Jurisdiction: India & Global Clients</span>
           </div>
@@ -221,7 +221,7 @@ AxentAI Labs is not liable for indirect, incidental, or third-party platform pol
           {/* Primary Pill Tab Selector */}
           <div className="inline-flex bg-[#F7F9F7] p-1.5 rounded-full border border-[#E5E9E5] shadow-sm mt-4">
             <button
-              onClick={() => setActiveTab('privacy')}
+              onClick={() => window.location.assign('/privacy')}
               className={`flex items-center gap-2 px-6 py-2.5 rounded-full text-xs sm:text-sm font-bold transition-all cursor-pointer ${
                 activeTab === 'privacy'
                   ? 'bg-[#459B45] text-[#FFFFFF] shadow-sm'
@@ -232,7 +232,7 @@ AxentAI Labs is not liable for indirect, incidental, or third-party platform pol
               <span>Privacy Policy</span>
             </button>
             <button
-              onClick={() => setActiveTab('terms')}
+              onClick={() => window.location.assign('/terms')}
               className={`flex items-center gap-2 px-6 py-2.5 rounded-full text-xs sm:text-sm font-bold transition-all cursor-pointer ${
                 activeTab === 'terms'
                   ? 'bg-[#459B45] text-[#FFFFFF] shadow-sm'

@@ -1,0 +1,2 @@
+# AI search strategy
+Publish clear descriptions, author information and evidence-backed claims in crawlable HTML. The JSON-LD identifies the organization, founder, website, pages and applicable services, articles and FAQs. Public crawling remains open under the wildcard robots policy. Search indexing and training permissions should be considered separately when the owner chooses a policy. Check third-party blog canonicals and review its articles for accuracy and duplication. Search visibility and AI citations are not guaranteed.

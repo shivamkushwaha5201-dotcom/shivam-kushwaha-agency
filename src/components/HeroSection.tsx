@@ -151,7 +151,7 @@ export const HeroSection: React.FC<HeroSectionProps> = React.memo(({ onOpenBooki
             {/* 1. Eyebrow: AxentAI Labs • AI & SAAS GROWTH MARKETING AGENCY */}
             <motion.div
               variants={labelVariants}
-              initial="hidden"
+              initial={false}
               animate="visible"
             >
               <div className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-[#EAF7EA]/95 border border-[#CDECCF] text-[11px] font-mono tracking-[0.18em] uppercase shadow-xs backdrop-blur-xs">
@@ -166,32 +166,32 @@ export const HeroSection: React.FC<HeroSectionProps> = React.memo(({ onOpenBooki
             {/* 2. Main Focal Headline: SCALE YOUR BRAND ACROSS THE WORLD. */}
             <motion.h1
               variants={headlineVariants}
-              initial="hidden"
+              initial={false}
               animate="visible"
               className="text-4xl sm:text-6xl lg:text-[60px] xl:text-[70px] font-display font-extrabold tracking-[-0.035em] text-[#111111] leading-[1.04] uppercase"
             >
               <span className="block text-[#111111]">
-                SCALE YOUR BRAND
+                Product Hunt launches
               </span>
               <span className="block mt-1 text-[#248A3D]">
-                ACROSS THE WORLD.
+                &amp; SaaS growth marketing
               </span>
             </motion.h1>
 
             {/* 3. Supporting Description */}
             <motion.p
               variants={descriptionVariants}
-              initial="hidden"
+              initial={false}
               animate="visible"
               className="text-base sm:text-lg lg:text-[19px] text-[#555B55] font-sans leading-[1.68] max-w-xl font-normal"
             >
-              We are the AI &amp; SaaS growth marketing agency helping founders launch products to the top of Product Hunt, build executive authority on LinkedIn and X, and accelerate qualified organic distribution.
+              AxentAI Labs helps SaaS and AI founders prepare a Product Hunt launch, coordinate launch day and reach customers through LinkedIn, X and creator partnerships.
             </motion.p>
 
             {/* 4. Action Buttons (Primary: Explore Our Services, Secondary: Plan Your Product Hunt Launch) */}
             <motion.div
               variants={ctaVariants}
-              initial="hidden"
+              initial={false}
               animate="visible"
               className="pt-1 space-y-4"
             >
@@ -219,7 +219,7 @@ export const HeroSection: React.FC<HeroSectionProps> = React.memo(({ onOpenBooki
             {/* 5. Trust Row: AI & SaaS Launch Strategy · Founder & Brand Authority · Organic Distribution */}
             <motion.div
               variants={proofRowVariants}
-              initial="hidden"
+              initial={false}
               animate="visible"
               className="pt-4 flex flex-wrap items-center gap-5 sm:gap-7 text-xs sm:text-sm font-medium text-[#222222]"
             >
@@ -241,7 +241,7 @@ export const HeroSection: React.FC<HeroSectionProps> = React.memo(({ onOpenBooki
           {/* Right Side — Cat with Headphones & Laptop with 3D Social Icons (Product Hunt, X, LinkedIn, Reddit) */}
           <motion.div
             variants={visualEntranceVariants}
-            initial="hidden"
+            initial={false}
             animate="visible"
             className="lg:col-span-5 flex items-center justify-center lg:justify-end relative z-10 w-full"
           >

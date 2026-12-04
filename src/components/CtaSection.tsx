@@ -198,7 +198,7 @@ export const CtaSection: React.FC<CtaSectionProps> = React.memo(({ onOpenContact
             <div className="pt-3 flex flex-wrap items-center gap-5 text-xs text-[#111111] font-mono">
               <div className="flex items-center gap-2">
                 <CheckCircle2 className="w-4 h-4 text-[#459B45]" />
-                <span>Flagship Launch Support (~65% Focus)</span>
+                <span>Flagship Launch Support</span>
               </div>
               <div className="flex items-center gap-2">
                 <CheckCircle2 className="w-4 h-4 text-[#459B45]" />

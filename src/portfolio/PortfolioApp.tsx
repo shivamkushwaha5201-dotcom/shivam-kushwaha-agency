@@ -28,7 +28,6 @@ import { RecentLaunchesSection } from './components/RecentLaunchesSection';
 import { AboutSection } from './components/AboutSection';
 import { AdminForm } from './components/AdminForm';
 import { Footer } from './components/Footer';
-import { SEOHead } from '../components/SEOHead';
 import { AmbientMintBackground } from '../components/ui/AmbientMintBackground';
 import { RECENT_PRODUCT_HUNT_LAUNCHES } from '../data/portfolioData';
 
@@ -64,13 +63,13 @@ const sectionSlideVariants: Variants = {
 };
 
 export function PortfolioApp() {
-  const [launches, setLaunches] = useState<SupportedLaunch[]>([]);
+  const [launches, setLaunches] = useState<SupportedLaunch[]>(RECENT_PRODUCT_HUNT_LAUNCHES);
   const [settings, setSettings] = useState<PortfolioSettings>(
     DEFAULT_PORTFOLIO_SETTINGS
   );
 
   // Loading & error states
-  const [isLoading, setIsLoading] = useState<boolean>(true);
+  const [isLoading, setIsLoading] = useState<boolean>(false);
   const [loadError, setLoadError] = useState<string | null>(null);
 
   // Auth states
@@ -281,12 +280,6 @@ export function PortfolioApp() {
   return (
     <div className="min-h-screen bg-[#FFFFFF] text-[#111111] flex flex-col overflow-x-hidden font-sans selection:bg-[#459B45]/20 selection:text-[#111111] relative">
       <AmbientMintBackground />
-      <SEOHead
-        title={`${settings.ownerName} — Product Hunt Launch Portfolio`}
-        description="A collection of products I've helped during their Product Hunt launches, along with their final votes and rankings."
-        canonicalUrl="https://www.axentailabs.com/portfolio"
-        keywords="Product Hunt launch portfolio, Product Hunt launches supported, startup launch rankings, Product Hunt votes"
-      />
 
       <Header
         ownerName={settings.ownerName}

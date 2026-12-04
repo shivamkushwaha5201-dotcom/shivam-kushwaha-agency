@@ -21,8 +21,6 @@ interface NavbarProps {
 export const Navbar: React.FC<NavbarProps> = React.memo(({ 
   onOpenBooking,
   onOpenContactPanel,
-  onNavigateHome,
-  onNavigateAbout,
   isAboutPage = false,
   isLegalPage = false,
   isServicePage = false 
@@ -78,51 +76,12 @@ export const Navbar: React.FC<NavbarProps> = React.memo(({
   }, []);
 
   const navLinks = [
-    { name: 'Home', href: '#home', id: 'home' },
-    { name: 'Services', href: '#services', id: 'services' },
-    { name: 'Results', href: '#testimonials', id: 'testimonials' },
-    { name: 'About', href: '#about', id: 'about' },
-    { name: 'FAQ', href: '#faq', id: 'faq' },
+    { name: 'Home', href: '/', id: 'home' },
+    { name: 'Services', href: '/#services', id: 'services' },
+    { name: 'Results', href: '/#testimonials', id: 'testimonials' },
+    { name: 'About', href: '/about', id: 'about' },
+    { name: 'FAQ', href: '/#faq', id: 'faq' },
   ];
-
-  const handleLogoClick = (e: React.MouseEvent) => {
-    if (onNavigateHome) {
-      e.preventDefault();
-      onNavigateHome();
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
-  };
-
-  const handleNavLinkClick = (href: string, linkId?: string) => {
-    setMobileMenuOpen(false);
-    if (linkId === 'about') {
-      if (onNavigateAbout) {
-        onNavigateAbout();
-      } else {
-        window.location.hash = '#about';
-      }
-      return;
-    }
-
-    if (linkId === 'home') {
-      if (onNavigateHome) {
-        onNavigateHome();
-      } else {
-        window.location.hash = '#home';
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-      }
-      return;
-    }
-
-    if ((isAboutPage || isLegalPage || isServicePage) && onNavigateHome) {
-      onNavigateHome();
-      setTimeout(() => {
-        const targetId = href.replace('#', '');
-        const el = document.getElementById(targetId);
-        if (el) el.scrollIntoView({ behavior: 'smooth' });
-      }, 100);
-    }
-  };
 
   return (
     <header
@@ -139,8 +98,7 @@ export const Navbar: React.FC<NavbarProps> = React.memo(({
         >
           {/* Brand Logo & Name */}
           <a
-            href="#home"
-            onClick={handleLogoClick}
+            href="/"
             id="nav-logo"
             className="flex items-center gap-3 group cursor-pointer"
           >
@@ -174,12 +132,7 @@ export const Navbar: React.FC<NavbarProps> = React.memo(({
                 <a
                   key={link.name}
                   href={link.href}
-                  onClick={(e) => {
-                    if (link.id === 'about' || link.id === 'home' || isAboutPage || isLegalPage || isServicePage) {
-                      e.preventDefault();
-                    }
-                    handleNavLinkClick(link.href, link.id);
-                  }}
+                  onClick={() => setMobileMenuOpen(false)}
                   id={`nav-link-${link.id}`}
                   className={`relative px-4 py-1.5 rounded-full text-xs font-medium tracking-wide transition-colors duration-200 ${
                     isActive
@@ -256,12 +209,7 @@ export const Navbar: React.FC<NavbarProps> = React.memo(({
                     <a
                       key={link.name}
                       href={link.href}
-                      onClick={(e) => {
-                        if (link.id === 'about' || link.id === 'home' || isAboutPage || isLegalPage || isServicePage) {
-                          e.preventDefault();
-                        }
-                        handleNavLinkClick(link.href, link.id);
-                      }}
+                      onClick={() => setMobileMenuOpen(false)}
                       className={`px-4 py-2.5 rounded-xl text-sm font-medium transition-colors ${
                         isActive
                           ? 'text-[#246B32] font-semibold bg-[#EAF7EA]'
