@@ -49,7 +49,7 @@ export function legacyPath(hash: string) {
   }
 }
 
-export const origin = 'https://axentailabs.com';
+export const origin = 'https://www.axentailabs.com';
 
 export function sitemap() {
   const urls = [...pages.map(p => p.path), '/blogs'];
