@@ -140,4 +140,12 @@ app.use('/api', handler(async (req, res, client) => {
   }
   res.status(404).json({ error: 'Not found.' });
 }));
-export default app;
+export default function handle(req: Request, res: Response) {
+  const route = req.query.route;
+  if (typeof route !== 'string' || !/^[a-zA-Z0-9/-]+$/.test(route)) {
+    res.status(404).json({ error: 'Not found.' });
+    return;
+  }
+  req.url = '/api/' + route;
+  app(req, res);
+}

@@ -35,6 +35,10 @@
   ],
   "rewrites": [
     {
+      "source": "/api/:path*",
+      "destination": "/api/index?route=:path*"
+    },
+    {
       "source": "/blogs",
       "destination": "https://rankmy.blog/proxy/axentailabs.com/blogs"
     },
