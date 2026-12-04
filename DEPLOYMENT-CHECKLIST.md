@@ -1,6 +1,7 @@
 # Deployment checklist
-1. Review the PR and Vercel preview routes, including the blog, 404 and portfolio API.
-2. Coordinate the domain cutover in Vercel. Production currently redirects apex to www while this branch emits apex canonicals. Set apex as primary and redirect www to apex before deploying, or retain www canonicals until that switch can be made.
-3. Confirm the exact production Vercel alias redirects while preview URLs remain accessible and noindexed.
-4. Confirm environment variables and search verification; test contact links and the existing admin workflow in a safe environment.
-5. Merge after review and inspect deployed status codes, sitemap and search console. Roll back the deployment if checks fail.
+
+1. Review the PR and the Vercel preview, including all public pages, blog, 404 and portfolio API.
+2. Keep the existing apex-to-www redirect and confirm that canonical links, sitemap, structured data and the www destination agree.
+3. Confirm the production Vercel alias redirects and preview URLs remain accessible and noindexed.
+4. Configure an approved durable backend for the portfolio API before enabling admin editing. Back up and migrate all existing portfolio data and verify credentials and session revocation in an isolated preview.
+5. Confirm environment variables, search verification and contact links. Validate the deployment before any approved production release.
