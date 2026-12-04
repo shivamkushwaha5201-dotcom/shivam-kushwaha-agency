@@ -1134,6 +1134,9 @@ async function startServer() {
     });
     app.use(vite.middlewares);
   } else {
+    app.get('/services', (_req: Request, res: Response) => {
+      res.sendFile(path.join(distPath, 'services.html'));
+    });
     app.use(express.static(distPath, { extensions: ['html'], redirect: false }));
     app.get('*', (_req: Request, res: Response) => {
       res.status(404).sendFile(path.join(distPath, '404.html'));
