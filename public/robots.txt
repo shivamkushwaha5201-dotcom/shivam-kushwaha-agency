@@ -6,4 +6,4 @@ Allow: /
 Disallow: /api/
 
 # Canonical Sitemap Reference
-Sitemap: https://axentailabs.com/sitemap.xml
+Sitemap: https://www.axentailabs.com/sitemap.xml
