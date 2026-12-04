@@ -25,7 +25,7 @@ async function start() {
   else createRoot(root).render(app);
   // Enable optional analytics after the site's consent manager grants analytics storage.
   const id = import.meta.env.VITE_GA4_MEASUREMENT_ID;
-  if (/^G-[A-Z0-9]+$/.test(id || '') && location.hostname === 'axentailabs.com') {
+  if (/^G-[A-Z0-9]+$/.test(id || '') && location.hostname === 'www.axentailabs.com') {
     const enable = () => {
       if (document.getElementById('ga4-loader')) return;
       const script = document.createElement('script');
