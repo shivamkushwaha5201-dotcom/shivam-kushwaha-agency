@@ -65,7 +65,7 @@
           "value": "shivam-kushwaha-agency.vercel.app"
         }
       ],
-      "destination": "https://axentailabs.com/:path*",
+      "destination": "https://www.axentailabs.com/:path*",
       "permanent": true
     },
     {
