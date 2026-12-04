@@ -296,7 +296,11 @@ app.post('/api/auth/setup', (_req, res) => {
 });
 app.post('/api/auth/login', handler(async (req, res, client) => {
   const expected = process.env.ADMIN_PASSCODE?.trim() || '';
-  if (expected.length < 16) { res.status(503).json({ error: 'Admin sign-in is not configured.' }); return; }
+  if (expected.length < 16) {
+    console.error(expected ? 'Admin passcode does not meet minimum length.' : 'Admin passcode environment variable is missing.');
+    res.status(503).json({ error: 'Admin sign-in is not configured.' });
+    return;
+  }
   const guard = (await client.query('SELECT failures, locked_until FROM portfolio_login_guard WHERE id = 1 FOR UPDATE')).rows[0];
   if (guard.locked_until && new Date(guard.locked_until).getTime() > Date.now()) {
     res.status(429).json({ error: 'Too many attempts. Try again later.' }); return;
