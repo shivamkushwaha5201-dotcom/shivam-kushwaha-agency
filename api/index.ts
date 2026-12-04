@@ -296,8 +296,10 @@ app.post('/api/auth/setup', (_req, res) => {
 });
 app.post('/api/auth/login', handler(async (req, res, client) => {
   const expected = process.env.ADMIN_PASSCODE?.trim() || '';
-  if (expected.length < 16) {
-    console.error(expected ? 'Admin passcode does not meet minimum length.' : 'Admin passcode environment variable is missing.');
+  const validPreviewPin =
+    process.env.VERCEL_ENV === 'preview' && /^\d{11}$/.test(expected);
+  if (expected.length < 16 && !validPreviewPin) {
+    console.error(expected ? 'Admin passcode format is unsupported.' : 'Admin passcode environment variable is missing.');
     res.status(503).json({ error: 'Admin sign-in is not configured.' });
     return;
   }
