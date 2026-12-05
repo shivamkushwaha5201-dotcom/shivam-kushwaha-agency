@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react';
+import React from 'react';
 import { motion } from 'motion/react';
 import { 
   Trophy, 
@@ -24,33 +24,6 @@ interface AboutSectionProps {
 }
 
 export const AboutSection: React.FC<AboutSectionProps> = React.memo(({ onOpenBooking }) => {
-  useEffect(() => {
-    try {
-      const scriptEl = document.getElementById('axentailabs-structured-data');
-      if (scriptEl && scriptEl.textContent) {
-        const data = JSON.parse(scriptEl.textContent);
-        if (data && Array.isArray(data['@graph'])) {
-          const person = data['@graph'].find((item: any) => item['@type'] === 'Person');
-          const org = data['@graph'].find((item: any) => item['@type'] === 'Organization');
-          const origin = window.location.origin;
-
-          if (person && shivamAboutPhoto) {
-            person.image = shivamAboutPhoto.startsWith('http')
-              ? shivamAboutPhoto
-              : `${origin}${shivamAboutPhoto.startsWith('/') ? '' : '/'}${shivamAboutPhoto}`;
-          }
-          if (org && brandLogo) {
-            org.logo = brandLogo.startsWith('http')
-              ? brandLogo
-              : `${origin}${brandLogo.startsWith('/') ? '' : '/'}${brandLogo}`;
-          }
-          scriptEl.textContent = JSON.stringify(data, null, 2);
-        }
-      }
-    } catch {
-      // Safe fallback
-    }
-  }, []);
 
   const highlights = [
     'Product Hunt launch strategy, positioning, and real-time coordination (flagship focus).',
@@ -104,10 +77,10 @@ export const AboutSection: React.FC<AboutSectionProps> = React.memo(({ onOpenBoo
 
             {/* Bold Headline */}
             <StaggerItem>
-              <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold font-display text-[#111111] tracking-tight leading-[1.14] uppercase">
-                BUILT AROUND STRATEGY. <br className="hidden sm:inline" />
-                <span className="text-[#248A3D]">FOCUSED ON GROWTH.</span>
-              </h2>
+              <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold font-display text-[#111111] tracking-tight leading-[1.14] uppercase">
+                ABOUT AXENTAI LABS <br className="hidden sm:inline" />
+                <span className="text-[#248A3D]">AND SHIVAM KUSHWAHA</span>
+              </h1>
             </StaggerItem>
 
             <StaggerItem>
@@ -116,7 +89,7 @@ export const AboutSection: React.FC<AboutSectionProps> = React.memo(({ onOpenBoo
                   We work with founders and modern brands to clarify their message, prepare launches, strengthen their digital presence, and build consistent visibility across relevant channels.
                 </p>
                 <p className="text-sm sm:text-base text-[#555B55] leading-relaxed font-sans">
-                  Founded by <strong className="text-[#246B32] font-semibold">Shivam Kushwaha</strong>, AxentAI Labs operates as an agile AI &amp; SaaS growth marketing agency for technology companies. While Product Hunt launch support is our flagship offering (~65% focus), we provide ongoing LinkedIn personal branding, company page management, X operations, and creator partnerships so your brand compounds visibility far beyond a single release.
+                  Founded by <strong className="text-[#246B32] font-semibold">Shivam Kushwaha</strong>, AxentAI Labs operates as an agile AI &amp; SaaS growth marketing agency for technology companies. While Product Hunt launch support is our flagship offering, we provide ongoing LinkedIn personal branding, company page management, X operations, and creator partnerships so your brand compounds visibility far beyond a single release.
                 </p>
               </div>
             </StaggerItem>

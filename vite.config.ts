@@ -3,9 +3,23 @@ import react from '@vitejs/plugin-react';
 import path from 'path';
 import {defineConfig} from 'vite';
 
-export default defineConfig(() => {
+export default defineConfig(({ isSsrBuild }) => {
   return {
-    plugins: [react(), tailwindcss()],
+    publicDir: isSsrBuild ? false : 'public',
+    plugins: [
+      react(), tailwindcss(),
+      {
+        name: 'development-page-head',
+        apply: 'serve',
+        async transformIndexHtml(html, context) {
+          if (!context.server) return html;
+          const { pages, missingPage, renderDocument } = await context.server.ssrLoadModule('/src/search/prerender.tsx');
+          const page = pages.find((p: { path: string }) => p.path === context.path) ?? missingPage;
+          const { head } = renderDocument(page, process.env);
+          return html.replace('<!--page-head-->', () => head);
+        },
+      },
+    ],
     resolve: {
       alias: {
         '@': path.resolve(__dirname, '.'),

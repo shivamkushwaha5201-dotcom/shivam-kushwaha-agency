@@ -262,7 +262,7 @@ export const ContactPanelModal: React.FC<ContactPanelModalProps> = ({
                     </a>
 
                     <a
-                      href={CONTACT_INFO.xTwitter}
+                      href={CONTACT_INFO.founderX}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="flex items-center justify-between p-3 rounded-xl bg-[#FFFFFF] border border-[#E5E9E5] hover:border-[#459B45] hover:bg-[#F7F9F7] transition-all duration-200 group"
@@ -275,7 +275,7 @@ export const ContactPanelModal: React.FC<ContactPanelModalProps> = ({
                         </div>
                         <div className="min-w-0">
                           <div className="text-xs font-semibold text-[#111111] group-hover:text-[#246B32]">
-                            X / Twitter
+                            Founder on X
                           </div>
                           <div className="text-[10px] text-[#555B55] truncate">
                             @axentailabs

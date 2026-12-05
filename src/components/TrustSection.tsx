@@ -7,82 +7,6 @@ import tigerDoorWebp from '../assets/images/tiger_door_growth.webp';
 import tigerDoorImg from '../assets/images/tiger_door_growth.jpg';
 import { scrollCoordinator } from '../lib/scrollCoordinator';
 
-// Zero-React-render 100+ Happy Customers Counter (Mutates textContent directly via rAF, stops on completion)
-const HappyCustomersCounter: React.FC = React.memo(() => {
-  const counterRef = useRef<HTMLDivElement>(null);
-  const numberSpanRef = useRef<HTMLSpanElement>(null);
-  const hasTriggeredRef = useRef(false);
-
-  useEffect(() => {
-    const el = counterRef.current;
-    if (!el) return;
-
-    let rafId: number | null = null;
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const entry = entries[0];
-        if (entry && entry.isIntersecting && !hasTriggeredRef.current) {
-          hasTriggeredRef.current = true;
-          observer.disconnect();
-
-          const durationMs = 1750;
-          const startTime = performance.now();
-          let lastRendered = -1;
-
-          const tick = (now: number) => {
-            const elapsed = now - startTime;
-            const progress = Math.min(elapsed / durationMs, 1);
-            // Smooth cubic ease-out
-            const eased = 1 - Math.pow(1 - progress, 3);
-            const currentVal = Math.round(eased * 100);
-
-            if (currentVal !== lastRendered && numberSpanRef.current) {
-              lastRendered = currentVal;
-              numberSpanRef.current.textContent = String(currentVal);
-            }
-
-            if (progress < 1) {
-              rafId = requestAnimationFrame(tick);
-            } else {
-              if (numberSpanRef.current) {
-                numberSpanRef.current.textContent = '100';
-              }
-              rafId = null;
-            }
-          };
-
-          rafId = requestAnimationFrame(tick);
-        }
-      },
-      { threshold: 0.35 }
-    );
-
-    observer.observe(el);
-
-    return () => {
-      observer.disconnect();
-      if (rafId !== null) cancelAnimationFrame(rafId);
-    };
-  }, []);
-
-  return (
-    <div
-      ref={counterRef}
-      className="px-4 py-2.5 rounded-xl bg-[#FFFFFF] border border-[#E5E9E5] shadow-xs flex flex-col justify-center"
-    >
-      <div className="text-xl sm:text-2xl font-display font-bold text-[#111111] tracking-tight leading-none tabular-nums">
-        <span ref={numberSpanRef}>0</span>
-        <span className="text-[#459B45]">+</span>
-      </div>
-      <div className="text-[11px] text-[#555B55] font-sans mt-1 leading-none">
-        Happy Customers
-      </div>
-    </div>
-  );
-});
-
-HappyCustomersCounter.displayName = 'HappyCustomersCounter';
-
 interface TrustSectionProps {
   onOpenBooking?: () => void;
 }
@@ -293,7 +217,7 @@ export const TrustSection: React.FC<TrustSectionProps> = React.memo(({ onOpenBoo
 
               {/* Central Brand Supporting Text */}
               <p className="text-sm sm:text-base text-[#555B55] leading-relaxed font-sans max-w-xl font-normal">
-                AxentAI Labs helps AI and SaaS founders launch products to the top of Product Hunt, build authentic executive authority on LinkedIn and X, and reach high-intent technology audiences through strategic, organic-first marketing.
+                AxentAI Labs helps AI and SaaS founders prepare and coordinate Product Hunt launches, build authentic executive authority on LinkedIn and X, and reach high-intent technology audiences through strategic, organic-first marketing.
               </p>
             </div>
 
@@ -321,7 +245,7 @@ export const TrustSection: React.FC<TrustSectionProps> = React.memo(({ onOpenBoo
               })}
             </div>
 
-            {/* Bottom Row: Founder Attribution, 100+ Happy Customers & EXPLORE SERVICES */}
+            {/* Bottom Row: Founder Attribution & EXPLORE SERVICES */}
             <div className="flex flex-wrap items-center justify-between gap-4 pt-1">
               <div className="flex flex-wrap items-center gap-4 sm:gap-6">
                 <div className="flex items-center gap-3.5">
@@ -342,8 +266,7 @@ export const TrustSection: React.FC<TrustSectionProps> = React.memo(({ onOpenBoo
                   </div>
                 </div>
 
-                {/* 100+ Happy Customers Counter */}
-                <HappyCustomersCounter />
+                <a className="text-sm font-semibold text-[#246B32] underline" href="/portfolio">See the launch portfolio</a>
               </div>
 
               {/* Action Button: EXPLORE OUR SERVICES */}

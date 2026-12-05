@@ -1,4 +1,6 @@
 import React from 'react';
+import { servicePath } from '../search/pages';
+import { guides } from '../search/content';
 import { ArrowUp, Mail, Phone } from 'lucide-react';
 import { CONTACT_INFO, SERVICES_DATA } from '../data/portfolioData';
 import brandLogo from '../assets/images/0BB3492B-F314-44D3-BEB0-48FA1559EF8C.png';
@@ -11,7 +13,7 @@ interface FooterProps {
   onOpenContactPanel?: () => void;
 }
 
-export const Footer: React.FC<FooterProps> = React.memo(({ onOpenLegal, onOpenContactPanel }) => {
+export const Footer: React.FC<FooterProps> = React.memo(({ onOpenContactPanel }) => {
   const scrollToTop = () => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
@@ -84,7 +86,7 @@ export const Footer: React.FC<FooterProps> = React.memo(({ onOpenLegal, onOpenCo
               {SERVICES_DATA.map((srv) => (
                 <li key={srv.id}>
                   <a 
-                    href={`#services/${srv.id}`}
+                    href={servicePath(srv.id)}
                     className="text-[#555B55] hover:text-[#246B32] transition-colors"
                   >
                     {srv.title}
@@ -133,12 +135,12 @@ export const Footer: React.FC<FooterProps> = React.memo(({ onOpenLegal, onOpenCo
               </li>
               <li>
                 <a 
-                  href={CONTACT_INFO.xTwitter} 
+                  href={CONTACT_INFO.founderX}
                   target="_blank" 
                   rel="noopener noreferrer" 
                   className="text-[#555B55] hover:text-[#246B32] transition-colors"
                 >
-                  X / Twitter
+                  Founder on X
                 </a>
               </li>
               {onOpenContactPanel && (
@@ -158,6 +160,10 @@ export const Footer: React.FC<FooterProps> = React.memo(({ onOpenLegal, onOpenCo
 
         </div>
 
+        <nav aria-label="Founder resources" className="flex flex-wrap gap-x-5 gap-y-3 py-5 border-b border-[#E5E9E5] text-sm text-[#246B32]">
+          <a href="/services">All services</a><a href="/portfolio">Launch portfolio</a><a href="/blogs">Blog</a>
+          {guides.map(guide => <a key={guide.path} href={guide.path}>{guide.heading}</a>)}
+        </nav>
         {/* Bottom Bar: Copyright & Legal */}
         <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#555B55]">
           <div>
@@ -165,18 +171,16 @@ export const Footer: React.FC<FooterProps> = React.memo(({ onOpenLegal, onOpenCo
           </div>
 
           <div className="flex items-center gap-6">
-            <button
-              onClick={() => onOpenLegal && onOpenLegal('privacy')}
+            <a href="/privacy"
               className="text-[#555B55] hover:text-[#246B32] transition-colors cursor-pointer"
             >
               Privacy Policy
-            </button>
-            <button
-              onClick={() => onOpenLegal && onOpenLegal('terms')}
+            </a>
+            <a href="/terms"
               className="text-[#555B55] hover:text-[#246B32] transition-colors cursor-pointer"
             >
               Terms of Service
-            </button>
+            </a>
             <button
               onClick={scrollToTop}
               className="text-[#555B55] hover:text-[#246B32] inline-flex items-center gap-1 transition-colors cursor-pointer"

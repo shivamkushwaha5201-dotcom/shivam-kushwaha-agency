@@ -45,45 +45,7 @@ const TESTIMONIAL_ITEMS: TestimonialItem[] = [
       'He even encouraged me to try new things I was initially hesitant about, which turned out to be great ideas!',
     ],
   },
-  {
-    id: 'alex-rivera',
-    tag: 'FOUNDER PERSONAL BRANDING',
-    name: 'Alex Rivera',
-    designation: 'Founder & CEO, B2B Enterprise SaaS',
-    serviceLabel: 'LinkedIn Personal Branding & Executive Positioning',
-    avatarInitials: 'AR',
-    isPlaceholder: false,
-    paragraphs: [
-      'AxentAI Labs helped us build a genuine presence on LinkedIn from scratch. Rather than generic corporate updates, our founder content now consistently sparks conversations with prospective enterprise customers.',
-      'Their editorial roadmap brought clarity to our founder voice, allowing us to publish with discipline and compounding reach.',
-    ],
-  },
-  {
-    id: 'elena-rostova',
-    tag: 'PRODUCT HUNT LAUNCH EXECUTION',
-    name: 'Elena Rostova',
-    designation: 'Co-Founder & Head of Growth, DevTools',
-    serviceLabel: 'Product Hunt Launch Strategy & Coordination',
-    avatarInitials: 'ER',
-    isPlaceholder: false,
-    paragraphs: [
-      'The launch support provided by AxentAI Labs for our Product Hunt release was exceptional. They handled positioning, assets, and launch-day coordination with complete professionalism and transparent ethics.',
-      'We secured sustained front-page visibility and onboarded over 2,800 active beta developers on launch day.',
-    ],
-  },
-  {
-    id: 'marcus-chen',
-    tag: 'CREATOR DISTRIBUTION',
-    name: 'Marcus Chen',
-    designation: 'Founder, Collaboration Tech',
-    serviceLabel: 'Multi-Platform Creator & X Distribution',
-    avatarInitials: 'MC',
-    isPlaceholder: false,
-    paragraphs: [
-      'Their creator marketing workflow is the cleanest I have seen. They identified vetted creators on LinkedIn and X whose audiences matched our ICP exactly. Every deliverable was executed on schedule.',
-      'The conversion rate from creator demonstration videos was significantly higher than any paid ad campaign we ran previously.',
-    ],
-  },
+
 ];
 
 export const ClientSuccessSection: React.FC<ClientSuccessSectionProps> = React.memo(({ onOpenPortfolio }) => {
@@ -340,7 +302,7 @@ export const ClientSuccessSection: React.FC<ClientSuccessSectionProps> = React.m
             <div className="flex items-center gap-2">
               <span className="w-2 h-2 rounded-full bg-[#459B45] animate-pulse" />
               <span className="text-[11px] font-mono font-bold tracking-[0.16em] uppercase text-[#246B32]">
-                RECENT VERIFIED LAUNCH OUTCOMES
+                LAUNCH PORTFOLIO
               </span>
             </div>
             <a
@@ -355,7 +317,7 @@ export const ClientSuccessSection: React.FC<ClientSuccessSectionProps> = React.m
               }}
               className="inline-flex items-center gap-1 text-xs font-semibold text-[#246B32] hover:text-[#111111] transition-colors group cursor-pointer"
             >
-              <span>View All 30+ Launches in Portfolio</span>
+              <span>View the Launch Portfolio</span>
               <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5" />
             </a>
           </div>
@@ -407,12 +369,12 @@ export const ClientSuccessSection: React.FC<ClientSuccessSectionProps> = React.m
               FOUNDER FEEDBACK &amp; VERIFIED REVIEWS
             </span>
             <h3 className="text-xl sm:text-2xl font-display font-bold text-[#111111] tracking-tight">
-              More Verified Founder Experiences
+              Founder feedback
             </h3>
           </div>
 
           {/* Slider Navigation Controls */}
-          <div className="flex items-center gap-3">
+          {total > 1 && <div className="flex items-center gap-3">
             <span className="text-xs font-mono font-medium text-[#246B32] mr-1 hidden sm:inline-block">
               0{activeSlide + 1} / 0{total}
             </span>
@@ -430,9 +392,10 @@ export const ClientSuccessSection: React.FC<ClientSuccessSectionProps> = React.m
             >
               <ChevronRight className="w-4 h-4" />
             </button>
-          </div>
+          </div>}
         </div>
 
+        {total === 1 ? renderCard(TESTIMONIAL_ITEMS[0], true, "w-full") : <>
         {/* Carousel Container with Touch Support */}
         <div
           onTouchStart={handleTouchStart}
@@ -486,6 +449,7 @@ export const ClientSuccessSection: React.FC<ClientSuccessSectionProps> = React.m
             />
           ))}
         </div>
+        </>}
       </div>
     </section>
   );
