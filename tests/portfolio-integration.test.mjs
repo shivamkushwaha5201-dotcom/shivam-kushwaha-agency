@@ -67,6 +67,33 @@ test('concurrent authenticated writes preserve the initial portfolio and both ch
   assert.deepEqual((await call('/portfolio')).body, before.body);
 });
 
+test('unauthorized, malformed and expired sessions cannot edit data', async () => {
+  const payload = { ownerName: 'Unauthorized edit' };
+  assert.equal((await call('/settings', { method: 'PUT', body: payload })).status, 401);
+  assert.equal((await call('/settings', { method: 'PUT', token: 'not-a-valid-token', body: payload })).status, 401);
+  const token = await login();
+  const stored = await pool.query('SELECT token_hash FROM portfolio_sessions');
+  assert.ok(stored.rows.length > 0);
+  assert.ok(stored.rows.every(row => row.token_hash !== token));
+  await pool.query("UPDATE portfolio_sessions SET expires_at = now() - interval '1 second'");
+  assert.equal((await call('/auth/status', { token })).body.authenticated, false);
+  assert.equal((await call('/settings', { method: 'PUT', token, body: payload })).status, 401);
+});
+
+test('eleven-digit passcodes are accepted only in preview', async () => {
+  const previous = process.env.ADMIN_PASSCODE;
+  try {
+    process.env.ADMIN_PASSCODE = '12345678901';
+    process.env.VERCEL_ENV = 'production';
+    assert.equal((await call('/auth/login', { method: 'POST', body: { passcode: '12345678901' } })).status, 503);
+    process.env.VERCEL_ENV = 'preview';
+    assert.equal((await call('/auth/login', { method: 'POST', body: { passcode: '12345678901' } })).status, 200);
+  } finally {
+    process.env.ADMIN_PASSCODE = previous;
+    process.env.VERCEL_ENV = 'preview';
+  }
+});
+
 test('login failures trigger the shared database-backed lockout', async () => {
   for (let i = 0; i < 5; i++) assert.equal((await call('/auth/login', { method: 'POST', body: { passcode: 'wrong' } })).status, 401);
   assert.equal((await call('/auth/login', { method: 'POST', body: { passcode: 'wrong' } })).status, 429);
