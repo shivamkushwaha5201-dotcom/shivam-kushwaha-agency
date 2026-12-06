@@ -278,7 +278,10 @@ function handler(fn: (req: Request, res: Response, client: PoolClient) => Promis
       await transaction(client => fn(req, res, client));
       res.json = sendJson;
       sendJson(responseBody);
-    } catch {
+    } catch (error) {
+      const code = typeof error === 'object' && error !== null && 'code' in error ? String(error.code) : '';
+      const safeCodes = ['28P01', '3D000', '42501', 'ECONNREFUSED', 'ENOTFOUND', 'ETIMEDOUT', 'ECONNRESET', 'ERR_INVALID_URL'];
+      console.error('Portfolio database request failed', { category: safeCodes.includes(code) ? code : 'other' });
       res.json = sendJson;
       if (!res.headersSent) res.status(503).json({ error: 'Portfolio service temporarily unavailable.' });
     }
