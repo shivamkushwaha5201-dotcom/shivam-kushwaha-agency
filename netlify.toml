@@ -1,0 +1,164 @@
+# Production configuration. The separate staging branch retains its noindex header.
+[build]
+  command = "npm run build"
+  publish = "dist"
+[build.environment]
+  NODE_VERSION = "24"
+[functions]
+  node_bundler = "esbuild"
+  included_files = ["data/portfolio.json"]
+[[headers]]
+  for = "/sitemap.xml"
+  [headers.values]
+    Content-Type = "application/xml; charset=utf-8"
+    X-Content-Type-Options = "nosniff"
+[[redirects]]
+  from = "/api/*"
+  to = "/.netlify/functions/portfolio/:splat"
+  status = 200
+  force = true
+[[redirects]]
+  from = "/blogs"
+  to = "https://rankmy.blog/proxy/axentailabs.com/blogs"
+  status = 200
+  force = true
+[[redirects]]
+  from = "/blogs/*"
+  to = "https://rankmy.blog/proxy/axentailabs.com/blogs/:splat"
+  status = 200
+  force = true
+[[redirects]]
+  from = "/product-hunt-marketing-agency"
+  to = "/product-hunt-launch"
+  status = 301
+  force = true
+[[redirects]]
+  from = "/case-studies"
+  to = "/portfolio"
+  status = 301
+  force = true
+[[redirects]]
+  from = "/blog"
+  to = "/blogs"
+  status = 301
+  force = true
+[[redirects]]
+  from = "/index.html"
+  to = "/"
+  status = 301
+  force = true
+[[redirects]]
+  from = "/about.html"
+  to = "/about"
+  status = 301
+  force = true
+[[redirects]]
+  from = "/ai-startup-marketing.html"
+  to = "/ai-startup-marketing"
+  status = 301
+  force = true
+[[redirects]]
+  from = "/assets/aistudio/google035d72ae396262cf_079f29dd.html"
+  to = "/assets/aistudio/google035d72ae396262cf_079f29dd"
+  status = 301
+  force = true
+[[redirects]]
+  from = "/contact.html"
+  to = "/contact"
+  status = 301
+  force = true
+[[redirects]]
+  from = "/portfolio.html"
+  to = "/portfolio"
+  status = 301
+  force = true
+[[redirects]]
+  from = "/pricing.html"
+  to = "/pricing"
+  status = 301
+  force = true
+[[redirects]]
+  from = "/privacy.html"
+  to = "/privacy"
+  status = 301
+  force = true
+[[redirects]]
+  from = "/product-hunt-hunter.html"
+  to = "/product-hunt-hunter"
+  status = 301
+  force = true
+[[redirects]]
+  from = "/product-hunt-launch-strategy.html"
+  to = "/product-hunt-launch-strategy"
+  status = 301
+  force = true
+[[redirects]]
+  from = "/product-hunt-launch.html"
+  to = "/product-hunt-launch"
+  status = 301
+  force = true
+[[redirects]]
+  from = "/saas-marketing.html"
+  to = "/saas-marketing"
+  status = 301
+  force = true
+[[redirects]]
+  from = "/services.html"
+  to = "/services"
+  status = 301
+  force = true
+[[redirects]]
+  from = "/services/account-management.html"
+  to = "/services/account-management"
+  status = 301
+  force = true
+[[redirects]]
+  from = "/services/influencer-marketing.html"
+  to = "/services/influencer-marketing"
+  status = 301
+  force = true
+[[redirects]]
+  from = "/services/instagram-influencer-marketing.html"
+  to = "/services/instagram-influencer-marketing"
+  status = 301
+  force = true
+[[redirects]]
+  from = "/services/linkedin-company-page-management.html"
+  to = "/services/linkedin-company-page-management"
+  status = 301
+  force = true
+[[redirects]]
+  from = "/services/linkedin-influencer-marketing.html"
+  to = "/services/linkedin-influencer-marketing"
+  status = 301
+  force = true
+[[redirects]]
+  from = "/services/linkedin-personal-branding.html"
+  to = "/services/linkedin-personal-branding"
+  status = 301
+  force = true
+[[redirects]]
+  from = "/services/organic-brand-visibility.html"
+  to = "/services/organic-brand-visibility"
+  status = 301
+  force = true
+[[redirects]]
+  from = "/services/x-account-management.html"
+  to = "/services/x-account-management"
+  status = 301
+  force = true
+[[redirects]]
+  from = "/services/x-influencer-marketing.html"
+  to = "/services/x-influencer-marketing"
+  status = 301
+  force = true
+[[redirects]]
+  from = "/startup-directory-submission.html"
+  to = "/startup-directory-submission"
+  status = 301
+  force = true
+[[redirects]]
+  from = "/terms.html"
+  to = "/terms"
+  status = 301
+  force = true
