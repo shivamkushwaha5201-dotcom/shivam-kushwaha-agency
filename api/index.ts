@@ -292,7 +292,7 @@ app.get('/api/portfolio', handler(async (_req, res, client) => {
   res.json(result.rows[0].data);
 }));
 app.get('/api/auth/status', handler(async (req, res, client) => {
-  res.json({ initialized: true, authenticated: await authenticated(client, req) });
+  res.json({ initialized: true, configured: (process.env.ADMIN_PASSCODE?.trim().length || 0) >= 16 || (process.env.VERCEL_ENV === 'preview' && /^\d{11}$/.test(process.env.ADMIN_PASSCODE?.trim() || '')), authenticated: await authenticated(client, req) });
 }));
 app.post('/api/auth/setup', (_req, res) => {
   res.status(403).json({ error: 'Admin passcode must be configured by the deployment owner.' });
