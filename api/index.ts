@@ -303,7 +303,7 @@ app.post('/api/auth/login', handler(async (req, res, client) => {
     process.env.VERCEL_ENV === 'preview' && /^\d{11}$/.test(expected);
   if (expected.length < 16 && !validPreviewPin) {
     console.error('Admin passcode configuration check failed', { isPreview: process.env.VERCEL_ENV === 'preview', hasElevenDigits: /^\d{11}$/.test(expected), hasValue: Boolean(expected) });
-    res.status(503).json({ error: 'Admin sign-in is not configured.' });
+    res.status(503).json({ error: 'Admin sign-in is unavailable. Contact the site owner.' });
     return;
   }
   const guard = (await client.query('SELECT failures, locked_until FROM portfolio_login_guard WHERE id = 1 FOR UPDATE')).rows[0];
