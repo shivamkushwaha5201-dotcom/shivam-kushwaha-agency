@@ -35,11 +35,11 @@
   ],
   "rewrites": [
     {
-      "source": "/blogs",
-      "destination": "https://rankmy.blog/proxy/axentailabs.com/blogs"
+      "source": "/api/:path*",
+      "destination": "/api/index?route=:path*"
     },
     {
-      "source": "/blogs/",
+      "source": "/blogs",
       "destination": "https://rankmy.blog/proxy/axentailabs.com/blogs"
     },
     {
@@ -47,24 +47,56 @@
       "destination": "https://rankmy.blog/proxy/axentailabs.com/blogs/:path*"
     },
     {
-      "source": "/api/(.*)",
-      "destination": "/api/$1"
+      "source": "/services/:slug([a-z0-9-]+)",
+      "destination": "/services/:slug.html"
     },
     {
-      "source": "/sitemap.xml",
-      "destination": "/sitemap.xml"
+      "source": "/:slug([a-z0-9-]+)",
+      "destination": "/:slug.html"
+    }
+  ],
+  "trailingSlash": false,
+  "redirects": [
+    {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "shivam-kushwaha-agency.vercel.app"
+        }
+      ],
+      "destination": "https://www.axentailabs.com/:path*",
+      "permanent": true
     },
     {
-      "source": "/robots.txt",
-      "destination": "/robots.txt"
+      "source": "/product-hunt-marketing-agency",
+      "destination": "/product-hunt-launch",
+      "permanent": true
     },
     {
-      "source": "/google035d72ae396262cf.html",
-      "destination": "/google035d72ae396262cf.html"
+      "source": "/case-studies",
+      "destination": "/portfolio",
+      "permanent": true
     },
     {
-      "source": "/((?!assets/|videos/|api/|blogs|.*\\..*).*)",
-      "destination": "/index.html"
+      "source": "/blog",
+      "destination": "/blogs",
+      "permanent": true
+    },
+    {
+      "source": "/index.html",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/services/:slug([a-z0-9-]+).html",
+      "destination": "/services/:slug",
+      "permanent": true
+    },
+    {
+      "source": "/:slug((?!google)[a-z0-9-]+).html",
+      "destination": "/:slug",
+      "permanent": true
     }
   ]
 }

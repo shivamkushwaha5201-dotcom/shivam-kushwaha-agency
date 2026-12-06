@@ -1,0 +1,48 @@
+name: Netlify production verification
+on:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: portfolio_test
+          POSTGRES_PASSWORD: disposable_test_password
+          POSTGRES_DB: portfolio_integration_test
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U portfolio_test -d portfolio_integration_test"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: npm install --no-audit --no-fund
+      - run: npm run lint
+      - run: npm run build
+      - name: Verify Netlify routes
+        run: |
+          python3 - <<'PY'
+          import tomllib
+          with open('netlify.toml', 'rb') as f:
+              config = tomllib.load(f)
+          routes = {r['from']: r for r in config['redirects']}
+          assert routes['/api/*']['to'] == '/.netlify/functions/portfolio/:splat'
+          assert routes['/blogs']['to'] == 'https://rankmy.blog/proxy/axentailabs.com/blogs'
+          assert routes['/blogs/*']['to'] == 'https://rankmy.blog/proxy/axentailabs.com/blogs/:splat'
+          assert not any(h['for'] == '/*' and 'noindex' in h['values'].get('X-Robots-Tag', '') for h in config['headers'])
+          print('Production routes and indexing header parsed successfully')
+          PY
+      - name: Test API adapter and isolated backup restore
+        run: node --import tsx tests/netlify-staging.test.mjs
+        env:
+          TEST_DATABASE_URL: postgresql://portfolio_test:disposable_test_password@127.0.0.1:5432/portfolio_integration_test
