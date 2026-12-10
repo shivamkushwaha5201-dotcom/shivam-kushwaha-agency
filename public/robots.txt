@@ -2,7 +2,8 @@
 User-agent: *
 Allow: /
 
-# Exclude backend and private API routes
+# Allow the public data needed to render the portfolio; keep other API routes blocked.
+Allow: /api/portfolio$
 Disallow: /api/
 
 # Canonical Sitemap Reference

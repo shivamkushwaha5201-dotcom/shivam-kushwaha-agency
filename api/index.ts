@@ -287,7 +287,11 @@ function handler(fn: (req: Request, res: Response, client: PoolClient) => Promis
     }
   };
 }
-app.get('/api/portfolio', handler(async (_req, res, client) => {
+// Let crawlers fetch public portfolio data for rendering without indexing the JSON endpoint.
+app.get('/api/portfolio', (_req, res, next) => {
+  res.setHeader('X-Robots-Tag', 'noindex');
+  next();
+}, handler(async (_req, res, client) => {
   const result = await client.query('SELECT data FROM portfolio_data WHERE id = 1');
   res.json(result.rows[0].data);
 }));

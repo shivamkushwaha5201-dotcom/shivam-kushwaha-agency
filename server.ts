@@ -798,6 +798,7 @@ async function startServer() {
   // --- API ROUTES ---
 
   app.get('/api/portfolio', (_req: Request, res: Response) => {
+    res.setHeader('X-Robots-Tag', 'noindex');
     try {
       const db = readDatabase();
       res.json({

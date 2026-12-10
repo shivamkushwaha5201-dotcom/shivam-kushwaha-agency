@@ -12,6 +12,12 @@
   [headers.values]
     Content-Type = "application/xml; charset=utf-8"
     X-Content-Type-Options = "nosniff"
+[[edge_functions]]
+  path = "/blogs"
+  function = "blog-seo"
+[[edge_functions]]
+  path = "/blogs/*"
+  function = "blog-seo"
 [[redirects]]
   from = "/api/*"
   to = "/.netlify/functions/portfolio/:splat"
@@ -162,3 +168,9 @@
   to = "/terms"
   status = 301
   force = true
+
+# This branch is for isolated testing only and must never be indexed.
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"
