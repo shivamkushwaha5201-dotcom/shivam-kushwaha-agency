@@ -72,7 +72,7 @@ export default async function blogSeo(request, context) {
     headers.set('X-Robots-Tag', 'noindex, nofollow');
     return new Response(response.body, { status: response.status, statusText: response.statusText, headers });
   };
-  if (request.method !== 'GET' || (requestUrl.hostname !== 'www.axentailabs.com' && !preview) || (path !== '/blogs' && !/^\/blogs\/[a-z0-9-]+$/.test(path)) || response.status !== 200 || !response.headers.get('content-type')?.toLowerCase().includes('text/html') || response.headers.has('x-robots-tag') || /rel\s*=\s*["']?canonical/i.test(response.headers.get('link') || '')) return unchanged();
+  if (request.method !== 'GET' || (requestUrl.hostname !== 'www.axentailabs.com' && !preview) || (path !== '/blogs' && !/^\/blogs\/[a-z0-9-]+$/.test(path)) || response.status !== 200 || !response.headers.get('content-type')?.toLowerCase().includes('text/html') || (!preview && response.headers.has('x-robots-tag')) || /rel\s*=\s*["']?canonical/i.test(response.headers.get('link') || '')) return unchanged();
   const original = await response.clone().text();
   if (path !== '/blogs') {
     try {

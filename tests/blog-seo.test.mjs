@@ -65,7 +65,7 @@ test('a newly listed published article is eligible without a code change', async
 test('isolated immutable preview can test canonicals while remaining noindex', async () => {
   const old = globalThis.fetch; globalThis.fetch = async () => new Response(listing, { headers: { 'content-type': 'text/html' } });
   try {
-    const response = await blogSeo(new Request('https://abc123--axentailabs-isolated-staging.netlify.app/blogs/example'), { ...context(), site: { name: 'axentailabs-isolated-staging' } });
+    const response = await blogSeo(new Request('https://abc123--axentailabs-isolated-staging.netlify.app/blogs/example'), { ...context(html, { headers: { 'content-type': 'text/html', 'x-robots-tag': 'noindex, nofollow' } }), site: { name: 'axentailabs-isolated-staging' } });
     const content = await response.text();
     assert.equal(response.headers.get('x-robots-tag'), 'noindex, nofollow');
     assert.equal(response.headers.get('x-axent-blog-seo-preview'), 'eligible');
